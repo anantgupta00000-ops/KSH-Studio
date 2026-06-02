@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>KSH Studio | Cart</title>
+</head>
+
+<body class="cart-page">
+    <nav>
+        <input type="checkbox" id="nav-checkbox" class="nav-checkbox">
+        <label for="nav-checkbox" class="nav-toggle">☰</label>
+        <div class="logo">
+            <a class="brand" href="index.html">KSH Studio</a>
+        </div>
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html" class="active cart-link">Cart <span id="cart-count">0</span></a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <section class="cart-page">
+        <div class="section-header">
+            <h1>Your Cart</h1>
+            <p>Review your selected pieces and complete your order with ease.</p>
+        </div>
+
+        <div class="cart-wrapper">
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="cart-summary">
+                <div class="summary-box">
+                    <h2>Order Summary</h2>
+                    <p>Total: <strong id="cart-total">₹0</strong></p>
+                    <button id="checkout-btn" class="buy-btn">Checkout with WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-box">
+                <h2>KSH Studio</h2>
+                <p>Discover fashion that reflects your personality. KSH Studio delivers stylish, comfortable, and trend-setting collections designed for every occasion.</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li>Shipping Information</li>
+                    <li>Return & Exchange</li>
+                    <li>Privacy Policy</li>
+                    <li>Terms & Conditions</li>
+                    <li>FAQs</li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p><strong>Owner:</strong> Avnik Gupta</p>
+                <p><strong>Phone:</strong> +91 7042412263</p>
+                <p><strong>Email:</strong> support@kshstudio.com</p>
+                <p>Need help with an order? We are ready to assist.</p>
+            </div>
+        </div>
+
+        <div class="newsletter">
+            <h3>Join Our Fashion Club</h3>
+            <p>Get updates on new arrivals, exclusive offers, and style inspiration.</p>
+            <input type="email" placeholder="Enter your email">
+            <button>Subscribe</button>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 KSH Studio | Designed with care by Avnik Gupta</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D Endless Runner</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#000;
+}
+#score{
+    position:absolute;
+    top:20px;
+    left:20px;
+    color:white;
+    font-size:28px;
+    font-family:Arial;
+}
+</style>
+</head>
+<body>
+
+<div id="score">Score: 0</div>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb);
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const light = new THREE.DirectionalLight(0xffffff,2);
+light.position.set(10,20,10);
+scene.add(light);
+
+scene.add(new THREE.AmbientLight(0xffffff,1));
+
+const groundGeo = new THREE.BoxGeometry(20,1,400);
+const groundMat = new THREE.MeshStandardMaterial({
+color:0x444444
+});
+const ground = new THREE.Mesh(groundGeo,groundMat);
+ground.position.z=-150;
+scene.add(ground);
+
+const playerGeo = new THREE.BoxGeometry(2,3,2);
+const playerMat = new THREE.MeshStandardMaterial({
+color:0xff4444
+});
+const player = new THREE.Mesh(playerGeo,playerMat);
+player.position.y=2;
+scene.add(player);
+
+camera.position.set(0,7,12);
+
+let lanes=[-4,0,4];
+let lane=1;
+
+let velocityY=0;
+let jumping=false;
+
+let score=0;
+let gameSpeed=0.8;
+
+const obstacles=[];
+
+function createObstacle(){
+    const geo=new THREE.BoxGeometry(2,3,2);
+    const mat=new THREE.MeshStandardMaterial({
+        color:0x00ff00
+    });
+
+    const obs=new THREE.Mesh(geo,mat);
+
+    obs.position.x=lanes[Math.floor(Math.random()*3)];
+    obs.position.y=2;
+    obs.position.z=-200;
+
+    scene.add(obs);
+    obstacles.push(obs);
+}
+
+setInterval(()=>{
+    createObstacle();
+},1000);
+
+document.addEventListener("keydown",(e)=>{
+
+    if(e.key==="ArrowLeft" && lane>0){
+        lane--;
+    }
+
+    if(e.key==="ArrowRight" && lane<2){
+        lane++;
+    }
+
+    if(e.key==="ArrowUp" && !jumping){
+        velocityY=0.35;
+        jumping=true;
+    }
+});
+
+function animate(){
+
+    requestAnimationFrame(animate);
+
+    player.position.x +=
+        (lanes[lane]-player.position.x)*0.2;
+
+    if(jumping){
+        player.position.y += velocityY;
+        velocityY -= 0.02;
+
+        if(player.position.y<=2){
+            player.position.y=2;
+            jumping=false;
+        }
+    }
+
+    obstacles.forEach((obs,index)=>{
+
+        obs.position.z += gameSpeed;
+
+        if(obs.position.z>20){
+            scene.remove(obs);
+            obstacles.splice(index,1);
+
+            score+=10;
+            document.getElementById("score").innerHTML=
+            "Score: "+score;
+
+            if(score%100===0){
+                gameSpeed+=0.2;
+            }
+        }
+
+        let dx=Math.abs(obs.position.x-player.position.x);
+        let dz=Math.abs(obs.position.z-player.position.z);
+        let dy=Math.abs(obs.position.y-player.position.y);
+
+        if(dx<2 && dz<2 && dy<2){
+
+            alert("Game Over! Score: "+score);
+            location.reload();
+        }
+    });
+
+    camera.position.x=player.position.x;
+
+    renderer.render(scene,camera);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+camera.aspect=window.innerWidth/window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
+});
+</script>
+
+</body>
+</html>
